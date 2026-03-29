@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TopFood App</title>
+  <style>
+    body{font-family:Arial,sans-serif;margin:0;background:#f7f7f7;color:#222}
+    header{background:#111;color:#fff;padding:18px 20px}
+    main{padding:20px;max-width:900px;margin:auto}
+    .card{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    input,select,button{padding:10px;border-radius:8px;border:1px solid #ccc;margin:6px 0}
+    button{background:#111;color:#fff;border:none}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  </style>
+</head>
+<body>
+<header><h1>Punjabi Food Truck Pro</h1></header>
+<main>
+  <div class="card">
+    <h2>Simple Single-File App</h2>
+    <p>This version is easiest to upload to GitHub because it is only one file: <b>index.html</b>.</p>
+  </div>
+
+  <div class="card">
+    <h2>Dish Profit Calculator</h2>
+    <div class="row">
+      <div>
+        <label>Dish Name</label><br>
+        <input id="dish" value="Butter Chicken Bowl" style="width:100%">
+      </div>
+      <div>
+        <label>Selling Price</label><br>
+        <input id="price" type="number" value="15" style="width:100%">
+      </div>
+      <div>
+        <label>Food Cost</label><br>
+        <input id="cost" type="number" value="6" style="width:100%">
+      </div>
+      <div>
+        <label>Target Food Cost %</label><br>
+        <input id="target" type="number" value="40" style="width:100%">
+      </div>
+    </div>
+    <button onclick="calc()">Calculate</button>
+    <p id="result"></p>
+  </div>
+
+  <div class="card">
+    <h2>Save Notes</h2>
+    <textarea id="notes" style="width:100%;height:120px;border-radius:8px;border:1px solid #ccc;padding:10px">Add your menu notes here...</textarea><br>
+    <button onclick="saveNotes()">Save on this device</button>
+    <button onclick="loadNotes()">Load saved notes</button>
+    <p id="saveMsg"></p>
+  </div>
+
+  <div class="card">
+    <h2>Sample Menu</h2>
+    <table>
+      <tr><th>Item</th><th>Price</th><th>Cost</th><th>Profit</th></tr>
+      <tr><td>Chole Bhature</td><td>$12.00</td><td>$4.80</td><td>$7.20</td></tr>
+      <tr><td>Paneer Wrap</td><td>$13.00</td><td>$5.20</td><td>$7.80</td></tr>
+      <tr><td>Chicken Curry Rice Bowl</td><td>$15.00</td><td>$6.00</td><td>$9.00</td></tr>
+    </table>
+  </div>
+</main>
+<script>
+function calc(){
+  const price = parseFloat(document.getElementById('price').value)||0;
+  const cost = parseFloat(document.getElementById('cost').value)||0;
+  const target = parseFloat(document.getElementById('target').value)||0;
+  const profit = price - cost;
+  const foodCostPct = price ? (cost/price)*100 : 0;
+  const ok = foodCostPct <= target ? "On target" : "Above target";
+  document.getElementById('result').innerHTML =
+    "<b>Profit:</b> $" + profit.toFixed(2) +
+    " &nbsp; | &nbsp; <b>Food Cost %:</b> " + foodCostPct.toFixed(1) + "%" +
+    " &nbsp; | &nbsp; <b>Status:</b> " + ok;
+}
+function saveNotes(){
+  localStorage.setItem('topfood_notes', document.getElementById('notes').value);
+  document.getElementById('saveMsg').textContent = "Saved successfully.";
+}
+function loadNotes(){
+  const v = localStorage.getItem('topfood_notes');
+  if(v !== null){ document.getElementById('notes').value = v; }
+  document.getElementById('saveMsg').textContent = "Loaded saved notes.";
+}
+calc();
+</script>
+</body>
+</html>
